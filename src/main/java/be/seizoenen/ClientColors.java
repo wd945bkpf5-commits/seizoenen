@@ -16,6 +16,7 @@ public class ClientColors {
     private static Season shown;
 
     static void init(IEventBus modBus) {
+        ClientSea.init();
         modBus.addListener((RegisterColorHandlersEvent.Block e) -> {
             e.register((state, getter, pos, index) -> tint(getter == null || pos == null
                             ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(getter, pos)),

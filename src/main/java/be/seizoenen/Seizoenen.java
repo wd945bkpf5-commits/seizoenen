@@ -49,6 +49,13 @@ public class Seizoenen {
     public static final Supplier<BlockEntityType<WoodStackBlockEntity>> HOUTSTAPEL_BE = ENTITIES.register("houtstapel",
             () -> BlockEntityType.Builder.of(WoodStackBlockEntity::new, HOUTSTAPEL.get()).build(null));
 
+    public static final DeferredBlock<LighthouseBlock> VUURTORENLAMP = BLOCKS.register("vuurtorenlamp",
+            () -> new LighthouseBlock(BlockBehaviour.Properties.of().strength(1f).sound(SoundType.GLASS)
+                    .lightLevel(s -> 15)));
+    static final DeferredItem<BlockItem> VUURTORENLAMP_ITEM = ITEMS.registerSimpleBlockItem(VUURTORENLAMP);
+    public static final Supplier<BlockEntityType<LighthouseBlockEntity>> VUURTOREN_BE = ENTITIES.register("vuurtorenlamp",
+            () -> BlockEntityType.Builder.of(LighthouseBlockEntity::new, VUURTORENLAMP.get()).build(null));
+
     static final DeferredItem<BlockItem> KACHEL_ITEM = ITEMS.registerSimpleBlockItem(KACHEL);
     static final DeferredItem<BlockItem> SCHOUW_ITEM = ITEMS.registerSimpleBlockItem(SCHOUW);
 
@@ -66,11 +73,13 @@ public class Seizoenen {
                 e.accept(HOUTSTAPEL_ITEM.get());
                 e.accept(DROOG_HOUT.get());
                 e.accept(BORSTEL.get());
+                e.accept(VUURTORENLAMP_ITEM.get());
             }
         });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> Climate.tickPlayer(e.getEntity()));
         NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> Piles.tick(e.getLevel()));
         NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> Weather.tick(e.getLevel()));
+        NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> Sea.tick(e.getLevel()));
         if (FMLEnvironment.dist == Dist.CLIENT) ClientColors.init(modBus);
     }
 }

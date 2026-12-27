@@ -30,5 +30,11 @@
 - Schouwborstel: 3 ijzerklompjes bovenaan, 2 stokken eronder. Rechtsklik op de kachel of schouw.
 - Bij 100% roet is de schouw verstopt. Blijf je stoken, dan kan er een schouwbrand uitbreken.
 
+## Op zee
+- Storm op zee: mist, schuim, bliksem en een schommelende boot waar je uit kunt vallen. Testen: `/weather thunder`.
+- Winter: drijfijs. Het smelt in de zomer.
+- Na een storm kan er een ton op een strand in de buurt liggen.
+- Vuurtorenlamp: 5 glas, 1 fakkel in het midden, 3 ijzerstaven onderaan. De straal draait 's nachts en bij onweer.
+
 ## Aanpassen
 Seizoensduur en temperaturen staan in `Season.java`.
