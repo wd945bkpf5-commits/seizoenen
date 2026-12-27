@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "droog=false": {
+      "model": "seizoenen:block/houtstapel"
+    },
+    "droog=true": {
+      "model": "seizoenen:block/houtstapel_droog"
+    }
+  }
+}
