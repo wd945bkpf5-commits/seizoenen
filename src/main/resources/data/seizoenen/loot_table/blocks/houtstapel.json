@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "seizoenen:droog_hout",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "seizoenen:houtstapel",
+                  "properties": {
+                    "droog": "true"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_count",
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "seizoenen:houtstapel"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
